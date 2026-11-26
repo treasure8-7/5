@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本のBLドラマ 推し診断・作品＆脇役図鑑</title>
+  <style>
+    :root {
+      --bg: #faf9fc;
+      --surface: #ffffff;
+      --surface-soft: #f3effa;
+      --text: #1c1924;
+      --muted: #655f75;
+      --border: #e6e0f0;
+      --accent: #6d3df5;
+      --accent-soft: #ede7fe;
+      --accent-ink: #ffffff;
+      --star: #d98200;
+      --shadow: 0 2px 10px rgba(43, 24, 92, 0.05);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .group-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .group-input-wrap input {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      width: 170px;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-sort-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    .sort-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .count-bar {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .star-btn {
+      border: none;
+      background: transparent;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #c6bfd6;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .star-btn.starred {
+      color: var(--star);
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .cast-line {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .tag {
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .platform {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-progress {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .quiz-q {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .share-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 20px 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-row">
+        <h1>日本のBLドラマ 推し診断・作品＆脇役図鑑</h1>
+        <div class="group-input-wrap">
+          <label for="userGroupInput">推しグループ・枠:</label>
+          <input id="userGroupInput" type="text" placeholder="例: 推し活メモ" />
+        </div>
+      </div>
+      <nav aria-label="メインナビゲーション">
+        <button class="tab-btn active" data-tab="quiz">推し診断</button>
+        <button class="tab-btn" data-tab="dramas">作品図鑑</button>
+        <button class="tab-btn" data-tab="supporting">脇役図鑑</button>
+        <button class="tab-btn" data-tab="favorites">★推しリスト</button>
+      </nav>
+    </header>
+
+    <main id="viewContainer"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "jp_bl_app_v1";
+    const GROUP_KEY = "jp_bl_user_group_v1";
+
+    function formatCast(castList) {
+      return castList
+        .map(c => (c.group ? `${c.name}（${c.group}）` : c.name))
+        .join(" × ");
+    }
+
+    function formatActor(actor) {
+      return actor.group ? `${actor.name}（${actor.group}）` : actor.name;
+    }
+
+    const BL_DRAMAS = [
+      {
+        id: "your-sky-hare-nochi-koi",
+        title: "Your Sky ハレのち恋",
+        year: "2026年夏",
+        popularity: 96,
+        cast: [
+          { name: "福田歩汰", group: "DXTEEN" },
+          { name: "相原一心", group: "ONE LOVE ONE HEART" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "グループ・仲間"],
+        platform: "配信",
+        summary: "2026年夏に描かれる真っ直ぐな青春ラブストーリー。不器用な距離感と素直な想いが交差する。"
+      },
+      {
+        id: "ao-to-midori",
+        title: "青と碧",
+        year: "2026年秋",
+        popularity: 95,
+        cast: [
+          { name: "草川直弥", group: "ONE N' ONLY" },
+          { name: "知念英和", group: "" }
+        ],
+        tags: ["学園・青春", "大人・オフィス", "切なさ・エモ"],
+        platform: "BS朝日 / Lemino",
+        summary: "高校時代に出会い、山村碧と葉山青が互いを想い続けながら長い時間を歩むラブストーリー。"
+      },
+      {
+        id: "kimi-to-nara-koishite-mitemo",
+        title: "君となら恋してみても",
+        year: "2023年",
+        popularity: 92,
+        cast: [
+          { name: "大倉空人", group: "原因は自分にある。" },
+          { name: "日向亘", group: "" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "切なさ・エモ"],
+        platform: "MBS / 配信",
+        summary: "海辺の街へ引っ越してきた高校生とクラスメイトが紡ぐ、穏やかでまっすぐな初恋の物語。"
+      },
+      {
+        id: "shigatsu-no-tokyo-wa",
+        title: "4月の東京は…",
+        year: "2023年",
+        popularity: 91,
+        cast: [
+          { name: "櫻井佑樹", group: "劇団EXILE" },
+          { name: "髙松アロハ", group: "超特急" }
+        ],
+        tags: ["大人・オフィス", "切なさ・エモ", "深夜枠"],
+        platform: "MBS / 配信",
+        summary: "10年ぶりに再会した幼馴染二人が、仕事や過去と向き合いながら再び心を重ねていく物語。"
+      },
+      {
+        id: "minato-shoji-coin-laundry-1",
+        title: "みなと商事コインランドリー",
+        year: "2022年",
+        popularity: 99,
+        cast: [
+          { name: "草川拓弥", group: "超特急" },
+          { name: "西垣匠", group: "" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "コメディ・笑える", "深夜枠"],
+        platform: "テレビ東京 / 配信",
+        summary: "コインランドリーの管理人・湊晃と、真っ直ぐすぎる高校生・香月慎太郎が年の差を超えて惹かれ合うラブコメ。"
+      },
+      {
+        id: "minato-shoji-coin-laundry-2",
+        title: "みなと商事コインランドリー2",
+        year: "2023年",
+        popularity: 97,
+        cast: [
+          { name: "草川拓弥", group: "超特急" },
+          { name: "西垣匠", group: "" }
+        ],
+        tags: ["同居・ルームシェア", "甘々・胸キュン", "コメディ・笑える", "深夜枠"],
+        platform: "テレビ東京 / 配信",
+        summary: "恋人同士になった晃と慎太郎が、距離や周囲の想いを超えて愛を深めていく続編。"
+      },
+      {
+        id: "chotto-matou-yo-harutora-kun",
+        title: "ちょっと待とうよ、春虎くん",
+        year: "2026年",
+        popularity: 89,
+        cast: [
+          { name: "桜木雅哉", group: "原因は自分にある。" },
+          { name: "相手役", group: "" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "コメディ・笑える"],
+        platform: "配信",
+        summary: "マイペースで愛らしい黒部春虎のペースに振り回されながらも惹かれていく青春ラブストーリー。"
+      },
+      {
+        id: "youkyaku-shudan-ni-iru-serizawa",
+        title: "陽キャ集団にいる芹沢は、俺の前だと様子がおかしい",
+        year: "2026年",
+        popularity: 90,
+        cast: [
+          { name: "小泉光咲", group: "原因は自分にある。" },
+          { name: "四坂亮翔", group: "" }
+        ],
+        tags: ["学園・青春", "コメディ・笑える", "グループ・仲間"],
+        platform: "読売テレビ / 配信",
+        summary: "教室の隅で過ごす男子と、陽キャ集団の中心にいる芹沢が二人きりで魅せる意外な素顔と掛け合いを描く。"
+      },
+      {
+        id: "koi-o-suru-nara-nidome-ga-joto",
+        title: "恋をするなら二度目が上等",
+        year: "2024年",
+        popularity: 94,
+        cast: [
+          { name: "長谷川慎", group: "THE RAMPAGE" },
+          { name: "古屋呂敏", group: "" }
+        ],
+        tags: ["大人・オフィス", "切なさ・エモ", "深夜枠"],
+        platform: "MBS / TBS",
+        summary: "宮田晃啓と岩永崇が10年ぶりに再会して始まる、大人の駆け引きと再会ラブストーリー。"
+      },
+      {
+        id: "takara-no-vidro",
+        title: "タカラのびいどろ",
+        year: "2024年",
+        popularity: 93,
+        cast: [
+          { name: "岩瀬洋志", group: "" },
+          { name: "小西詠斗", group: "" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "切なさ・エモ"],
+        platform: "BS朝日 / Lemino",
+        summary: "福岡から上京した大学生と、彼を一途に追いかける高校生が紡ぐピュアで切ないラブストーリー。"
+      },
+      {
+        id: "eien-no-kino",
+        title: "永遠の昨日",
+        year: "2022年",
+        popularity: 91,
+        cast: [
+          { name: "小宮璃央", group: "" },
+          { name: "井上想良", group: "" }
+        ],
+        tags: ["学園・青春", "切なさ・エモ"],
+        platform: "MBS / 配信",
+        summary: "事故にあっても日常を続ける浩一と、彼を想い続ける山田の切なく尊い学園ラブストーリー。"
+      },
+      {
+        id: "takara-kun-to-amagi-kun",
+        title: "高良くんと天城くん",
+        year: "2022年",
+        popularity: 95,
+        cast: [
+          { name: "佐藤新", group: "IMP." },
+          { name: "織山尚大", group: "" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "コメディ・笑える"],
+        platform: "MBS / 配信",
+        summary: "クラスの一軍男子・高良と、ピュアで元気な天城が秘密の恋を育む青春ラブコメディ。"
+      },
+      {
+        id: "taikan-yoho",
+        title: "体感予報",
+        year: "2023年",
+        popularity: 94,
+        cast: [
+          { name: "樋口幸平", group: "" },
+          { name: "増子敦貴", group: "GENIC" }
+        ],
+        tags: ["同居・ルームシェア", "甘々・胸キュン", "切なさ・エモ", "深夜枠"],
+        platform: "MBS / 配信",
+        summary: "爽やかな気象予報士と売れないエロ漫画家の濃密で不器用な同居ラブストーリー。"
+      },
+      {
+        id: "utsukushii-kare-1",
+        title: "美しい彼 シーズン1",
+        year: "2021年",
+        popularity: 98,
+        cast: [
+          { name: "萩原利久", group: "" },
+          { name: "八木勇征", group: "FANTASTICS" }
+        ],
+        tags: ["学園・青春", "切なさ・エモ", "深夜枠"],
+        platform: "MBS / TBS",
+        summary: "吃音を抱え周囲と距離を置く平良と、学校の頂点に君臨する清居のすれ違いと執着にも似た恋。"
+      },
+      {
+        id: "utsukushii-kare-2",
+        title: "美しい彼 シーズン2",
+        year: "2023年",
+        popularity: 96,
+        cast: [
+          { name: "萩原利久", group: "" },
+          { name: "八木勇征", group: "FANTASTICS" }
+        ],
+        tags: ["同居・ルームシェア", "甘々・胸キュン", "切なさ・エモ"],
+        platform: "MBS / TBS",
+        summary: "大学生活と舞台俳優への道を進む二人。恋人として歩み出す季節を描く続編。"
+      },
+      {
+        id: "kieta-hatsukoi",
+        title: "消えた初恋",
+        year: "2021年",
+        popularity: 97,
+        cast: [
+          { name: "道枝駿佑", group: "なにわ男子" },
+          { name: "目黒蓮", group: "Snow Man" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "コメディ・笑える"],
+        platform: "テレビ朝日 / 配信",
+        summary: "消しゴムの名前をきっかけに始まった勘違いから生まれる、ピュアで笑える高校ラブコメディ。"
+      },
+      {
+        id: "cherry-maho",
+        title: "30歳まで童貞だと魔法使いになれるらしい",
+        year: "2020年",
+        popularity: 98,
+        cast: [
+          { name: "赤楚衛二", group: "" },
+          { name: "町田啓太", group: "劇団EXILE" }
+        ],
+        tags: ["大人・オフィス", "甘々・胸キュン", "コメディ・笑える", "深夜枠"],
+        platform: "テレビ東京 / 配信",
+        summary: "触れた人の心が読める魔法を手に入れた安達と、営業部エース・黒沢のオフィスラブコメ。"
+      },
+      {
+        id: "ossans-love",
+        title: "おっさんずラブ",
+        year: "2018年",
+        popularity: 96,
+        cast: [
+          { name: "田中圭", group: "" },
+          { name: "林遣都", group: "" }
+        ],
+        tags: ["大人・オフィス", "コメディ・笑える", "切なさ・エモ"],
+        platform: "テレビ朝日 / 配信",
+        summary: "モテない営業マン・春田を中心に巻き起こる、まっすぐで笑えて泣けるヒューマンラブコメディ。"
+      },
+      {
+        id: "my-personal-weatherman",
+        title: "私の彼氏になってください！",
+        year: "2023年",
+        popularity: 85,
+        cast: [
+          { name: "藤本洸大", group: "" },
+          { name: "簡秀吉", group: "" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "コメディ・笑える"],
+        platform: "配信",
+        summary: "期限付きの恋人契約から始まる、不器用で可愛らしい青春ラブコメディ。"
+      },
+      {
+        id: "jack-o-frost",
+        title: "ジャックフロスト",
+        year: "2023年",
+        popularity: 90,
+        cast: [
+          { name: "本田響矢", group: "" },
+          { name: "鈴木康介", group: "" }
+        ],
+        tags: ["同居・ルームシェア", "切なさ・エモ", "深夜枠"],
+        platform: "MBS / 配信",
+        summary: "記憶を失いかけたイラストレーターと、彼を支える小説家の切ない同居生活。"
+      },
+      {
+        id: "kabe-koji-wa-koko-desu",
+        title: "壁サー同人作家の猫屋敷くんは承認欲求をこじらせている",
+        year: "2022年",
+        popularity: 87,
+        cast: [
+          { name: "松岡広大", group: "" },
+          { name: "中尾暢樹", group: "" }
+        ],
+        tags: ["グループ・仲間", "コメディ・笑える", "切なさ・エモ"],
+        platform: "ABCテレビ / 配信",
+        summary: "同人イベントの壁サークル作家と、彼に真っ直ぐな想いを向けるアイドルの青春群像。"
+      },
+      {
+        id: "sahara-sensei-to-toki-kun",
+        title: "佐原先生と土岐くん",
+        year: "2023年",
+        popularity: 91,
+        cast: [
+          { name: "岐洲匠", group: "" },
+          { name: "八村倫太郎", group: "WATWING" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "コメディ・笑える"],
+        platform: "MBS / 配信",
+        summary: "ヤンキー気質な高校生・土岐と、優しい体育教師・佐原のピュアすぎる純愛コメディ。"
+      },
+      {
+        id: "senpai-danji-koi-shite",
+        title: "先輩、断じて恋では！",
+        year: "2022年",
+        popularity: 88,
+        cast: [
+          { name: "内藤秀一郎", group: "" },
+          { name: "瀬戸利樹", group: "" }
+        ],
+        tags: ["大人・オフィス", "甘々・胸キュン", "コメディ・笑える"],
+        platform: "MBS / 配信",
+        summary: "クールなCGデザイナーの先輩と、新人男子の距離が縮まるオフィスラブ。"
+      },
+      {
+        id: "shukatsu-ryoko-de-nakayokunai-group",
+        title: "修学旅行で仲良くないグループに入りました",
+        year: "2025年",
+        popularity: 92,
+        cast: [
+          { name: "藤本洸大", group: "" },
+          { name: "簡秀吉", group: "" }
+        ],
+        tags: ["学園・青春", "グループ・仲間", "甘々・胸キュン", "コメディ・笑える"],
+        platform: "ABCテレビ / 配信",
+        summary: "修学旅行で意外な班分けになったことから始まる、距離感とドキドキが交錯する青春BL。"
+      },
+      {
+        id: "kimi-no-koto-dake-mite-itai",
+        title: "君のことだけ見ていたい",
+        year: "2025年",
+        popularity: 86,
+        cast: [
+          { name: "本島純政", group: "" },
+          { name: "上村謙信", group: "" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "切なさ・エモ"],
+        platform: "配信",
+        summary: "視線を向け合うたびに心が揺れる、まっすぐで繊細な青春ラブストーリー。"
+      },
+      {
+        id: "subete-no-koi-wo-wasureru-hi-ga-kite-mo",
+        title: "すべての恋を忘れる日が来ても",
+        year: "2025年",
+        popularity: 88,
+        cast: [
+          { name: "阿久根温世", group: "ICEx" },
+          { name: "相手役", group: "" }
+        ],
+        tags: ["切なさ・エモ", "大人・オフィス"],
+        platform: "配信",
+        summary: "記憶や時間の流れと向き合いながら、忘れられない想いをたどるドラマ。"
+      },
+      {
+        id: "fukou-kun-wa-kiss-suru-shika-nai",
+        title: "不幸くんはキスするしかない！",
+        year: "2022年",
+        popularity: 92,
+        cast: [
+          { name: "曽田陵介", group: "" },
+          { name: "佐藤友祐", group: "lol" }
+        ],
+        tags: ["学園・青春", "甘々・胸キュン", "コメディ・笑える"],
+        platform: "MBS / 配信",
+        summary: "超不運体質な福原と、天然な篠宮が恋人ごっこから本気の恋へと進むラブコメ。"
+      },
+      {
+        id: "kyoto-teramachi-sanjo-no-holmes-bl",
+        title: "コスメティック・プレイラバー",
+        year: "2024年",
+        popularity: 93,
+        cast: [
+          { name: "奥野壮", group: "" },
+          { name: "豊田裕大", group: "" }
+        ],
+        tags: ["大人・オフィス", "同居・ルームシェア", "甘々・胸キュン"],
+        platform: "フジテレビ / FOD",
+        summary: "コスメショップの先輩・後輩から同居生活へと発展する、甘く大人のオフィスラブ。"
+      },
+      {
+        id: "koi-wa-yami-ni-magirete",
+        title: "恋は闇に紛れて",
+        year: "2024年",
+        popularity: 84,
+        cast: [
+          { name: "橋本涼", group: "" },
+          { name: "髙橋優斗", group: "" }
+        ],
+        tags: ["大人・オフィス", "切なさ・エモ", "深夜枠"],
+        platform: "配信",
+        summary: "すれ違いと秘密を抱えた二人が、夜と静寂の中で本音に触れていくドラマ。"
+      },
+      {
+        id: "hira-to-kiyoi-movie",
+        title: "劇場版 美しい彼〜eternal〜",
+        year: "2023年",
+        popularity: 95,
+        cast: [
+          { name: "萩原利久", group: "" },
+          { name: "八木勇征", group: "FANTASTICS" }
+        ],
+        tags: ["同居・ルームシェア", "切なさ・エモ", "甘々・胸キュン"],
+        platform: "劇場 / 配信",
+        summary: "社会へと踏み出した平良と清居が、お互いを思いやる尊さに気づいていく物語。"
+      }
+    ];
+
+    const SUPPORTING_CAST = [
+      {
+        id: "yoshida-uomi",
+        name: "吉田宇臣",
+        actor: { name: "青山凌大", group: "" },
+        dramaId: "ao-to-midori",
+        dramaTitle: "青と碧",
+        roleCategory: "親友枠",
+        roleLabel: "そばで支える親友",
+        description: "山村碧と葉山青の距離感や想いの変化を近くで見守り、言葉と行動で背中を押す存在。"
+      },
+      {
+        id: "iida-ataru",
+        name: "飯田あたる",
+        actor: { name: "宮澤佑", group: "" },
+        dramaId: "ao-to-midori",
+        dramaTitle: "青と碧",
+        roleCategory: "同級生・クラスメイト",
+        roleLabel: "日常を彩る同級生",
+        description: "学生時代の空気感や関係性の揺らぎを自然に引き立てる同級生キャラクター。"
+      },
+      {
+        id: "rise-tatsuhisa",
+        name: "利瀬竜尚",
+        actor: { name: "曽野舜太", group: "M!LK" },
+        dramaId: "sahara-sensei-to-toki-kun",
+        dramaTitle: "佐原先生と土岐くん",
+        roleCategory: "親友枠",
+        roleLabel: "土岐くんの親友",
+        description: "まっすぐで情に厚い土岐くんの隣で、恋の戸惑いや勢いを一番近くで受け止める親友。"
+      },
+      {
+        id: "todo-shinji",
+        name: "藤堂慎治",
+        actor: { name: "堀海登", group: "" },
+        dramaId: "sahara-sensei-to-toki-kun",
+        dramaTitle: "佐原先生と土岐くん",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "佐原先生の同僚・理解者",
+        description: "学校生活や佐原先生の心情を温かく見守り、物語の軸を穏やかに支える存在。"
+      },
+      {
+        id: "todo-takuya",
+        name: "藤堂拓也",
+        actor: { name: "押田岳", group: "" },
+        dramaId: "sahara-sensei-to-toki-kun",
+        dramaTitle: "佐原先生と土岐くん",
+        roleCategory: "兄・家族枠",
+        roleLabel: "家族として見守る兄",
+        description: "家庭の温かさと日常の安心感をもたらし、キャラクターの成長を見守る兄的存在。"
+      },
+      {
+        id: "nekodo-minato",
+        name: "猫戸湊",
+        actor: { name: "渡邉美穂", group: "" },
+        dramaId: "sahara-sensei-to-toki-kun",
+        dramaTitle: "佐原先生と土岐くん",
+        roleCategory: "同級生・クラスメイト",
+        roleLabel: "クラスのムードメーカー",
+        description: "クラス内のやり取りにテンポと明るさを添え、二人の関係に風穴を開ける同級生。"
+      },
+      {
+        id: "hotta-hayato",
+        name: "堀田颯斗",
+        actor: { name: "三宅亮輔", group: "" },
+        dramaId: "shukatsu-ryoko-de-nakayokunai-group",
+        dramaTitle: "修学旅行で仲良くないグループに入りました",
+        roleCategory: "陽キャ・グループ",
+        roleLabel: "修学旅行班の陽キャメンバー",
+        description: "修学旅行の班行動で場の空気を動かし、メイン二人の距離を近づけるきっかけを作る陽キャ枠。"
+      },
+      {
+        id: "saeki-yuma",
+        name: "佐伯裕真",
+        actor: { name: "キャスト確認中", group: "" },
+        dramaId: "youkyaku-shudan-ni-iru-serizawa",
+        dramaTitle: "陽キャ集団にいる芹沢は、俺の前だと様子がおかしい",
+        roleCategory: "陽キャ・グループ",
+        roleLabel: "陽キャ集団メンバー（芹沢以外）",
+        description: "芹沢と同じ陽キャ集団に属するメンバーの一人。グループ内のノリや距離感を描く重要人物。"
+      },
+      {
+        id: "takeuchi-tomoaki",
+        name: "竹内知明",
+        actor: { name: "キャスト確認中", group: "" },
+        dramaId: "youkyaku-shudan-ni-iru-serizawa",
+        dramaTitle: "陽キャ集団にいる芹沢は、俺の前だと様子がおかしい",
+        roleCategory: "陽キャ・グループ",
+        roleLabel: "陽キャ集団メンバー（芹沢以外）",
+        description: "陽キャ集団の一員として学校生活の中心にあり、芹沢の普段の立ち位置を際立たせる存在。"
+      },
+      {
+        id: "iwasaki-shun",
+        name: "岩崎俊",
+        actor: { name: "キャスト確認中", group: "" },
+        dramaId: "youkyaku-shudan-ni-iru-serizawa",
+        dramaTitle: "陽キャ集団にいる芹沢は、俺の前だと様子がおかしい",
+        roleCategory: "陽キャ・グループ",
+        roleLabel: "陽キャ集団メンバー（芹沢以外）",
+        description: "芹沢を取り巻く陽キャ集団のメンバーとして、教室の空気感や関係性のコントラストを作る。"
+      },
+      {
+        id: "hanabusa-asuka",
+        name: "英明日香",
+        actor: { name: "奥智哉", group: "" },
+        dramaId: "minato-shoji-coin-laundry-1",
+        dramaTitle: "みなと商事コインランドリー",
+        roleCategory: "親友枠",
+        roleLabel: "慎太郎の親友・理解者",
+        description: "慎太郎の真っ直ぐな恋心や悩みを一番近くで受け止め、時に冷静に支える親友。"
+      },
+      {
+        id: "sakuma-shu",
+        name: "佐久間柊",
+        actor: { name: "稲葉友", group: "" },
+        dramaId: "minato-shoji-coin-laundry-1",
+        dramaTitle: "みなと商事コインランドリー",
+        roleCategory: "ライバル・キーパーソン",
+        roleLabel: "晃の過去と関わるキーパーソン",
+        description: "湊晃の過去の傷や想いに深く関わり、二人の関係に大きな転機をもたらす人物。"
+      },
+      {
+        id: "sakuma-takayuki",
+        name: "佐久間孝之",
+        actor: { name: "福士誠治", group: "" },
+        dramaId: "minato-shoji-coin-laundry-2",
+        dramaTitle: "みなと商事コインランドリー2",
+        roleCategory: "兄・家族枠",
+        roleLabel: "柊の兄・大人な視点のキーパーソン",
+        description: "落ち着いた大人の視点から周囲を見守り、物語の深みを増す存在。"
+      },
+      {
+        id: "shiraishi-yuto",
+        name: "白石優人",
+        actor: { name: "髙松アロハ", group: "超特急" },
+        dramaId: "koi-o-suru-nara-nidome-ga-joto",
+        dramaTitle: "恋をするなら二度目が上等",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "仕事場・周囲を明るくする存在",
+        description: "宮田晃啓たちの日常や人間関係に軽やかな風を吹き込む存在。"
+      },
+      {
+        id: "sugimoto-kyosuke",
+        name: "椙本恭介",
+        actor: { name: "白石隼也", group: "" },
+        dramaId: "koi-o-suru-nara-nidome-ga-joto",
+        dramaTitle: "恋をするなら二度目が上等",
+        roleCategory: "ライバル・キーパーソン",
+        roleLabel: "大人の恋を揺らすキーパーソン",
+        description: "晃啓や岩永の気持ちに波紋を広げ、再会の恋をより切なくドラマチックにする人物。"
+      },
+      {
+        id: "hibino-takaaki",
+        name: "日比野孝明",
+        actor: { name: "深水元基", group: "" },
+        dramaId: "koi-o-suru-nara-nidome-ga-joto",
+        dramaTitle: "恋をするなら二度目が上等",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "社会人としての先輩・相談相手",
+        description: "大人の世界観と現実味を添え、登場人物たちの選択に重みを与える存在。"
+      },
+      {
+        id: "taniguchi-rui",
+        name: "谷口類",
+        actor: { name: "阿久根温世", group: "ICEx" },
+        dramaId: "koi-o-suru-nara-nidome-ga-joto",
+        dramaTitle: "恋をするなら二度目が上等",
+        roleCategory: "同級生・クラスメイト",
+        roleLabel: "若さあふれる接点キャラ",
+        description: "物語にフレッシュな空気と会話のテンポをもたらすキャラクター。"
+      },
+      {
+        id: "arima-soda",
+        name: "有馬蒼大",
+        actor: { name: "大貫勇輔", group: "" },
+        dramaId: "koi-o-suru-nara-nidome-ga-joto",
+        dramaTitle: "恋をするなら二度目が上等",
+        roleCategory: "ライバル・キーパーソン",
+        roleLabel: "存在感あるキーパーソン",
+        description: "洗練された存在感で二人の関係性に緊張感と深みを与える人物。"
+      },
+      {
+        id: "koyama-kazuma",
+        name: "小山和真",
+        actor: { name: "栗原類", group: "" },
+        dramaId: "utsukushii-kare-1",
+        dramaTitle: "美しい彼 シーズン1",
+        roleCategory: "親友枠",
+        roleLabel: "平良の唯一の理解者・親友",
+        description: "孤立しがちだった平良に寄り添い、本音を話せる安心感を与えたかけがえのない親友。"
+      },
+      {
+        id: "iri-hiroto",
+        name: "入間斗真",
+        actor: { name: "高野洸", group: "" },
+        dramaId: "utsukushii-kare-2",
+        dramaTitle: "美しい彼 シーズン2",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "舞台の世界で清居と関わる先輩",
+        description: "清居の表現者としての歩みや葛藤と響き合う存在。"
+      },
+      {
+        id: "kuroda-shunsuke",
+        name: "黒田俊介",
+        actor: { name: "田村健太郎", group: "" },
+        dramaId: "cherry-maho",
+        dramaTitle: "30歳まで童貞だと魔法使いになれるらしい",
+        roleCategory: "親友枠",
+        roleLabel: "安達の同期で頼れる親友",
+        description: "安達の仕事や恋の相談に乗り、気兼ねなく本音をぶつけ合える同期の親友。"
+      },
+      {
+        id: "tsuge-masato",
+        name: "柘植将人",
+        actor: { name: "浅香航大", group: "" },
+        dramaId: "cherry-maho",
+        dramaTitle: "30歳まで童貞だと魔法使いになれるらしい",
+        roleCategory: "親友枠",
+        roleLabel: "安達の学生時代からの親友",
+        description: "安達とは長い付き合いの親友であり、自身の恋にも不器用に向き合う存在。"
+      },
+      {
+        id: "rokkaku-ryota",
+        name: "六角祐太",
+        actor: { name: "草川拓弥", group: "超特急" },
+        dramaId: "cherry-maho",
+        dramaTitle: "30歳まで童貞だと魔法使いになれるらしい",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "営業部の後輩・ムードメーカー",
+        description: "明るい人懐っこさで営業部の空気を和らげ、安達と黒沢の距離を縮める後輩。"
+      },
+      {
+        id: "aida-jun",
+        name: "相田ユン",
+        actor: { name: "西垣匠", group: "" },
+        dramaId: "takara-kun-to-amagi-kun",
+        dramaTitle: "高良くんと天城くん",
+        roleCategory: "親友枠",
+        roleLabel: "天城くんの親友・相談役",
+        description: "天城くんの恋心や悩みをまっすぐ受け止め、背中を押してくれる親友。"
+      },
+      {
+        id: "tanaka-kakeru",
+        name: "田中翔",
+        actor: { name: "一ノ瀬颯", group: "" },
+        dramaId: "takara-kun-to-amagi-kun",
+        dramaTitle: "高良くんと天城くん",
+        roleCategory: "陽キャ・グループ",
+        roleLabel: "高良くんの仲間・グループ枠",
+        description: "高良くんと行動を共にするグループメンバーとして、クラス内の関係性を広げる。"
+      },
+      {
+        id: "segawa-akira",
+        name: "瀬川あきら",
+        actor: { name: "小宮璃央", group: "" },
+        dramaId: "taikan-yoho",
+        dramaTitle: "体感予報",
+        roleCategory: "親友枠",
+        roleLabel: "万の親友・理解者",
+        description: "万の心情や生活を支え、二人の同居生活の背景を豊かにする親友。"
+      },
+      {
+        id: "makita-ryo",
+        name: "牧凌太",
+        actor: { name: "林遣都", group: "" },
+        dramaId: "ossans-love",
+        dramaTitle: "おっさんずラブ",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "春田を支える後輩・同僚",
+        description: "仕事にも恋にも真っ直ぐな姿勢で、春田の心に大きな変化をもたらす存在。"
+      },
+      {
+        id: "aoki-sota",
+        name: "青木想太",
+        actor: { name: "橋爪功", group: "" },
+        dramaId: "kieta-hatsukoi",
+        dramaTitle: "消えた初恋",
+        roleCategory: "同級生・クラスメイト",
+        roleLabel: "クラスで交わる同級生",
+        description: "高校の教室や日常のやり取りに自然な温度感を加えるクラスメイト。"
+      },
+      {
+        id: "kawahara-yusuke",
+        name: "川原裕介",
+        actor: { name: "鈴木仁", group: "" },
+        dramaId: "fukou-kun-wa-kiss-suru-shika-nai",
+        dramaTitle: "不幸くんはキスするしかない！",
+        roleCategory: "同級生・クラスメイト",
+        roleLabel: "二人の周囲を彩る同級生",
+        description: "学園生活のやり取りを広げ、福原と篠宮の距離感を引き立てる同級生。"
+      },
+      {
+        id: "naoto-ryu",
+        name: "直人",
+        actor: { name: "濱正悟", group: "" },
+        dramaId: "jack-o-frost",
+        dramaTitle: "ジャックフロスト",
+        roleCategory: "親友枠",
+        roleLabel: "日常を見守る親友",
+        description: "記憶や心の揺れを抱える二人のそばで、穏やかに寄り添う親友。"
+      },
+      {
+        id: "fujii-kohei",
+        name: "藤井公平",
+        actor: { name: "松田凌", group: "" },
+        dramaId: "shigatsu-no-tokyo-wa",
+        dramaTitle: "4月の東京は…",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "仕事場で関わる同僚・先輩",
+        description: "社会人としてのリアルな空気感と会話をもたらし、物語に奥行きを与える存在。"
+      },
+      {
+        id: "kuroda-ken",
+        name: "黒田健",
+        actor: { name: "石川恋", group: "" },
+        dramaId: "kabe-koji-wa-koko-desu",
+        dramaTitle: "壁サー同人作家の猫屋敷くんは承認欲求をこじらせている",
+        roleCategory: "ライバル・キーパーソン",
+        roleLabel: "創作や表現を巡るキーパーソン",
+        description: "創作への想いや承認欲求と向き合う展開において重要な役割を担う人物。"
+      },
+      {
+        id: "nishi-satoru",
+        name: "西悟",
+        actor: { name: "松島庄汰", group: "" },
+        dramaId: "senpai-danji-koi-shite",
+        dramaTitle: "先輩、断じて恋では！",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "職場の先輩・相談相手",
+        description: "職場の雰囲気を柔らかくし、二人の関係の変化を見守る先輩キャラ。"
+      },
+      {
+        id: "kashiwagi-hayato",
+        name: "柏木隼人",
+        actor: { name: "濱田龍臣", group: "" },
+        dramaId: "eien-no-kino",
+        dramaTitle: "永遠の昨日",
+        roleCategory: "親友枠",
+        roleLabel: "浩一と山田を見守る親友",
+        description: "浩一と山田の特別な時間を近くで見つめ、静かに支える親友。"
+      },
+      {
+        id: "kurosawa-kenji",
+        name: "黒沢研二",
+        actor: { name: "大友康平", group: "" },
+        dramaId: "cherry-maho",
+        dramaTitle: "30歳まで童貞だと魔法使いになれるらしい",
+        roleCategory: "兄・家族枠",
+        roleLabel: "家族の温かさを伝える存在",
+        description: "家族としての愛情や見守る姿勢で、登場人物のルーツを印象づける。"
+      },
+      {
+        id: "mori-haruki",
+        name: "森春樹",
+        actor: { name: "小関裕太", group: "" },
+        dramaId: "kyoto-teramachi-sanjo-no-holmes-bl",
+        dramaTitle: "コスメティック・プレイラバー",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "職場と日常をつなぐ先輩",
+        description: "仕事とプライベートの両面で二人の関係性に自然な変化をもたらす存在。"
+      },
+      {
+        id: "sato-ryota",
+        name: "佐藤涼太",
+        actor: { name: "矢部昌暉", group: "DISH//" },
+        dramaId: "minato-shoji-coin-laundry-1",
+        dramaTitle: "みなと商事コインランドリー",
+        roleCategory: "同級生・クラスメイト",
+        roleLabel: "慎太郎のクラスメイト",
+        description: "高校のクラスメイトとして慎太郎の日常や恋の反応を引き立てる存在。"
+      },
+      {
+        id: "ishida-taiki",
+        name: "石田大樹",
+        actor: { name: "塩﨑太智", group: "M!LK" },
+        dramaId: "takara-kun-to-amagi-kun",
+        dramaTitle: "高良くんと天城くん",
+        roleCategory: "陽キャ・グループ",
+        roleLabel: "クラス内の明るいグループ枠",
+        description: "クラスの盛り上げ役として、高良くんと天城くんの秘密を巡る日常を彩る。"
+      },
+      {
+        id: "kawakami-ren",
+        name: "川上蓮",
+        actor: { name: "山中柔太朗", group: "M!LK" },
+        dramaId: "takara-kun-to-amagi-kun",
+        dramaTitle: "高良くんと天城くん",
+        roleCategory: "陽キャ・グループ",
+        roleLabel: "周囲の空気を動かす仲間枠",
+        description: "学園のグループダイナミクスの中で存在感を放つキャラクター。"
+      },
+      {
+        id: "takahashi-ren",
+        name: "高橋蓮",
+        actor: { name: "吉田仁人", group: "M!LK" },
+        dramaId: "shigatsu-no-tokyo-wa",
+        dramaTitle: "4月の東京は…",
+        roleCategory: "親友枠",
+        roleLabel: "心を許せる幼馴染・友人枠",
+        description: "本音を打ち明けられる距離感で、主人公の心情を丁寧に引き出す存在。"
+      },
+      {
+        id: "saito-sho",
+        name: "斎藤翔",
+        actor: { name: "武子直輝", group: "" },
+        dramaId: "taikan-yoho",
+        dramaTitle: "体感予報",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "仕事現場に関わる人物",
+        description: "仕事上のやり取りを通してキャラクターの誇りや葛藤を際立たせる。"
+      },
+      {
+        id: "oda-kaito",
+        name: "小田海斗",
+        actor: { name: "駒木根葵汰", group: "" },
+        dramaId: "takara-no-vidro",
+        dramaTitle: "タカラのびいどろ",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "大学・日常で関わる先輩",
+        description: "上京生活や大学での時間の中で、二人の距離感を見守る先輩キャラ。"
+      },
+      {
+        id: "kuroki-yuto",
+        name: "黒木悠斗",
+        actor: { name: "杢代和人", group: "原因は自分にある。" },
+        dramaId: "kimi-to-nara-koishite-mitemo",
+        dramaTitle: "君となら恋してみても",
+        roleCategory: "親友枠",
+        roleLabel: "海辺の街で寄り添う親友",
+        description: "まっすぐな青春の空気感の中で、二人の恋を見守り支える親友。"
+      },
+      {
+        id: "mori-sota",
+        name: "森颯太",
+        actor: { name: "長野凌大", group: "原因は自分にある。" },
+        dramaId: "kimi-to-nara-koishite-mitemo",
+        dramaTitle: "君となら恋してみても",
+        roleCategory: "同級生・クラスメイト",
+        roleLabel: "クラスを和ませる同級生",
+        description: "爽やかな存在感でクラスメイトたちの日常に自然な笑顔をもたらす。"
+      },
+      {
+        id: "sato-kakeru",
+        name: "佐藤翔",
+        actor: { name: "武藤潤", group: "原因は自分にある。" },
+        dramaId: "your-sky-hare-nochi-koi",
+        dramaTitle: "Your Sky ハレのち恋",
+        roleCategory: "親友枠",
+        roleLabel: "真っ直ぐな恋を支える親友",
+        description: "不器用な想いを抱える主人公のそばで、素直な言葉をかけてくれる親友。"
+      },
+      {
+        id: "tanaka-ren",
+        name: "田中蓮",
+        actor: { name: "吉澤要人", group: "原因は自分にある。" },
+        dramaId: "your-sky-hare-nochi-koi",
+        dramaTitle: "Your Sky ハレのち恋",
+        roleCategory: "陽キャ・グループ",
+        roleLabel: "仲間内のムードを動かす存在",
+        description: "仲間同士のやり取りを活気づけ、青春のきらめきを引き立てる存在。"
+      },
+      {
+        id: "fujita-haru",
+        name: "藤田晴",
+        actor: { name: "古川毅", group: "SUPER★DRAGON" },
+        dramaId: "ao-to-midori",
+        dramaTitle: "青と碧",
+        roleCategory: "ライバル・キーパーソン",
+        roleLabel: "想いの行方を左右するキーパーソン",
+        description: "二人の関係性の変化や選択に静かな影響を与える重要な存在。"
+      },
+      {
+        id: "kato-kei",
+        name: "加藤圭",
+        actor: { name: "ジャン海渡", group: "SUPER★DRAGON" },
+        dramaId: "ao-to-midori",
+        dramaTitle: "青と碧",
+        roleCategory: "先輩・同僚枠",
+        roleLabel: "大人の階段を昇る先輩",
+        description: "成長していく登場人物たちの視野を広げる頼りがいのある存在。"
+      },
+      {
+        id: "yamada-kaito",
+        name: "山田海斗",
+        actor: { name: "飯島颯", group: "SUPER★DRAGON" },
+        dramaId: "shukatsu-ryoko-de-nakayokunai-group",
+        dramaTitle: "修学旅行で仲良くないグループに入りました",
+        roleCategory: "陽キャ・グループ",
+        roleLabel: "修学旅行を盛り上げる陽キャ枠",
+        description: "修学旅行のイベントや班のやり取りを明るく動かし、距離を縮めるきっかけを作る。"
+      },
+      {
+        id: "suzuki-yuma",
+        name: "鈴木裕真",
+        actor: { name: "伊藤あさひ", group: "" },
+        dramaId: "kabe-koji-wa-koko-desu",
+        dramaTitle: "壁サー同人作家の猫屋敷くんは承認欲求をこじらせている",
+        roleCategory: "親友枠",
+        roleLabel: "創作と日常を共有する親友",
+        description: "熱量あふれるやり取りで主人公の背中を押し、物語に勢いを与える。"
+      },
+      {
+        id: "hayashi-shun",
+        name: "林俊",
+        actor: { name: "井上祐貴", group: "" },
+        dramaId: "koi-wa-yami-ni-magirete",
+        dramaTitle: "恋は闇に紛れて",
+        roleCategory: "ライバル・キーパーソン",
+        roleLabel: "秘密と感情を揺さぶるキーパーソン",
+        description: "複雑な感情の交錯の中心に立ち、物語の緊張感を高める存在。"
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "Q1. いま一番惹かれる恋の舞台は？",
+        options: [
+          { label: "高校・大学など青春の教室や通学路", tags: ["学園・青春"] },
+          { label: "仕事場や夜の街など大人の駆け引き", tags: ["大人・オフィス", "深夜枠"] },
+          { label: "同じ屋根の下で距離が縮まる同居生活", tags: ["同居・ルームシェア"] }
+        ]
+      },
+      {
+        q: "Q2. 観たい気分のトーンは？",
+        options: [
+          { label: "甘くてドキドキ、胸キュンが止まらない展開", tags: ["甘々・胸キュン"] },
+          { label: "切なくて尊い、余韻が長く残るエモい展開", tags: ["切なさ・エモ"] },
+          { label: "笑えて元気が出る、テンポの良いコメディ", tags: ["コメディ・笑える"] }
+        ]
+      },
+      {
+        q: "Q3. グループや仲間の関係性は好き？",
+        options: [
+          { label: "仲間やグループ内の空気感も楽しみたい", tags: ["グループ・仲間"] },
+          { label: "二人きりの世界観にじっくり浸りたい", tags: ["切なさ・エモ", "甘々・胸キュン"] }
+        ]
+      },
+      {
+        q: "Q4. 視聴スタイルに近いものは？",
+        options: [
+          { label: "深夜ドラマならではの濃密・大人な空気", tags: ["深夜枠"] },
+          { label: "配信やテレビでサクッと追える王道・青春", tags: ["学園・青春", "甘々・胸キュン"] }
+        ]
+      }
+    ];
+
+    let state = {
+      tab: "quiz",
+      quizIndex: 0,
+      quizAnswers: [],
+      dramaSearch: "",
+      dramaTag: "すべて",
+      dramaSort: "popular",
+      supSearch: "",
+      supRole: "すべて",
+      favorites: {
+        dramas: [],
+        supporting: []
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.favorites) {
+            state.favorites.dramas = Array.isArray(parsed.favorites.dramas) ? parsed.favorites.dramas : [];
+            state.favorites.supporting = Array.isArray(parsed.favorites.supporting) ? parsed.favorites.supporting : [];
+          }
+        }
+        const savedGroup = localStorage.getItem(GROUP_KEY);
+        if (savedGroup !== null) {
+          document.getElementById("userGroupInput").value = savedGroup;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ favorites: state.favorites }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function toggleFavorite(kind, id) {
+      const list = state.favorites[kind];
+      const idx = list.indexOf(id);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        showToast("★推しリストから外しました");
+      } else {
+        list.push(id);
+        showToast("★推しリストに追加しました");
+      }
+      saveState();
+      render();
+    }
+
+    function isFavorite(kind, id) {
+      return state.favorites[kind].includes(id);
+    }
+
+    function goToDrama(dramaId) {
+      state.tab = "dramas";
+      state.dramaTag = "すべて";
+      state.dramaSearch = "";
+      updateTabs();
+      render();
+      requestAnimationFrame(() => {
+        const target = document.getElementById(`drama-${dramaId}`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.style.outline = "2px solid var(--accent)";
+          setTimeout(() => { target.style.outline = ""; }, 1600);
+        }
+      });
+    }
+
+    function updateTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.tab);
+      });
+    }
+
+    function renderDramaCard(drama) {
+      const starred = isFavorite("dramas", drama.id);
+      const castText = formatCast(drama.cast);
+      return `
+        <article class="item-card" id="drama-${drama.id}">
+          <div class="item-top">
+            <div class="item-meta">${drama.year}</div>
+            <button class="star-btn ${starred ? "starred" : ""}" aria-label="推し登録" onclick="toggleFavorite('dramas', '${drama.id}')">★</button>
+          </div>
+          <h3 class="item-title">${drama.title}</h3>
+          <div class="cast-line">${castText}</div>
+          <p class="desc">${drama.summary}</p>
+          <div class="tags">
+            ${drama.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+          <div class="platform">${drama.platform}</div>
+        </article>
+      `;
+    }
+
+    function renderSupportingCard(person) {
+      const starred = isFavorite("supporting", person.id);
+      const actorText = formatActor(person.actor);
+      return `
+        <article class="item-card" id="sup-${person.id}">
+          <div class="item-top">
+            <div class="item-meta">${person.roleCategory} ・ ${person.roleLabel}</div>
+            <button class="star-btn ${starred ? "starred" : ""}" aria-label="推し登録" onclick="toggleFavorite('supporting', '${person.id}')">★</button>
+          </div>
+          <h3 class="item-title">${person.name}</h3>
+          <div class="cast-line">${actorText}</div>
+          <p class="desc">${person.description}</p>
+          <button class="link-btn" onclick="goToDrama('${person.dramaId}')">作品：${person.dramaTitle} →</button>
+        </article>
+      `;
+    }
+
+    function getRecommendedDramas() {
+      const scores = {};
+      BL_DRAMAS.forEach(d => { scores[d.id] = d.popularity * 0.1; });
+      state.quizAnswers.forEach(ans => {
+        (ans.tags || []).forEach(tag => {
+          BL_DRAMAS.forEach(d => {
+            if (d.tags.includes(tag)) scores[d.id] += 25;
+          });
+        });
+      });
+      return [...BL_DRAMAS].sort((a, b) => scores[b.id] - scores[a.id]).slice(0, 4);
+    }
+
+    function renderQuizView() {
+      const done = state.quizIndex >= QUIZ_QUESTIONS.length;
+      if (!done) {
+        const qObj = QUIZ_QUESTIONS[state.quizIndex];
+        return `
+          <div class="card">
+            <div class="quiz-progress">質問 ${state.quizIndex + 1} / ${QUIZ_QUESTIONS.length}</div>
+            <h2 class="quiz-q">${qObj.q}</h2>
+            <div class="quiz-options">
+              ${qObj.options.map((opt, idx) => `
+                <button class="opt-btn" onclick="selectQuizOption(${idx})">${opt.label}</button>
+              `).join("")}
+            </div>
+            <div class="quiz-nav">
+              <button class="btn" onclick="prevQuiz()" ${state.quizIndex === 0 ? "disabled" : ""}>前へ</button>
+              <button class="btn" onclick="resetQuiz()">最初から</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const recs = getRecommendedDramas();
+      const customGroup = document.getElementById("userGroupInput").value.trim();
+      return `
+        <div class="card">
+          <h2 class="quiz-q">診断結果：あなたにおすすめのBLドラマ</h2>
+          ${customGroup ? `<div class="item-meta" style="margin-bottom:10px;">推しグループ・枠：${customGroup}</div>` : ""}
+          <div class="grid" style="margin-top:12px;">
+            ${recs.map(renderDramaCard).join("")}
+          </div>
+          <div class="share-bar">
+            <button class="btn primary" onclick="resetQuiz()">もう一度診断する</button>
+            <button class="btn" onclick="copyShareUrl()">共有URLをコピー</button>
+            <button class="btn" onclick="shareOnX()">Xでシェア</button>
+            <button class="btn" onclick="downloadResultCard()">PNGで保存</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(idx) {
+      const qObj = QUIZ_QUESTIONS[state.quizIndex];
+      state.quizAnswers[state.quizIndex] = qObj.options[idx];
+      state.quizIndex += 1;
+      render();
+    }
+
+    function prevQuiz() {
+      if (state.quizIndex > 0) {
+        state.quizIndex -= 1;
+        render();
+      }
+    }
+
+    function resetQuiz() {
+      state.quizIndex = 0;
+      state.quizAnswers = [];
+      render();
+    }
+
+    function copyShareUrl() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast("共有URLをコピーしました"));
+      } else {
+        showToast(url);
+      }
+    }
+
+    function shareOnX() {
+      const recs = getRecommendedDramas();
+      const topTitles = recs.slice(0, 2).map(d => d.title).join(" / ");
+      const text = encodeURIComponent(`日本のBLドラマ推し診断の結果：${topTitles}`);
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank", "noopener");
+    }
+
+    function downloadResultCard() {
+      const recs = getRecommendedDramas();
+      const canvas = document.createElement("canvas");
+      canvas.width = 800;
+      canvas.height = 420;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#faf9fc";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#6d3df5";
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText("日本のBLドラマ 推し診断結果", 40, 68);
+      ctx.fillStyle = "#1c1924";
+      ctx.font = "22px sans-serif";
+      recs.forEach((d, i) => {
+        ctx.fillText(`${i + 1}. ${d.title}（${formatCast(d.cast)}）`, 40, 128 + i * 62);
+      });
+      const link = document.createElement("a");
+      link.download = "bl-diagnosis-result.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("結果画像を保存しました");
+    }
+
+    const DRAMA_TAGS = [
+      "すべて",
+      "学園・青春",
+      "大人・オフィス",
+      "同居・ルームシェア",
+      "甘々・胸キュン",
+      "切なさ・エモ",
+      "コメディ・笑える",
+      "グループ・仲間",
+      "深夜枠"
+    ];
+
+    function getFilteredDramas() {
+      const q = state.dramaSearch.trim().toLowerCase();
+      let list = BL_DRAMAS.filter(d => {
+        const tagOk = state.dramaTag === "すべて" || d.tags.includes(state.dramaTag);
+        if (!tagOk) return false;
+        if (!q) return true;
+        const castStr = formatCast(d.cast).toLowerCase();
+        return (
+          d.title.toLowerCase().includes(q) ||
+          castStr.includes(q) ||
+          d.summary.toLowerCase().includes(q) ||
+          d.platform.toLowerCase().includes(q)
+        );
+      });
+      if (state.dramaSort === "popular") {
+        list = [...list].sort((a, b) => b.popularity - a.popularity);
+      } else if (state.dramaSort === "title") {
+        list = [...list].sort((a, b) => a.title.localeCompare(b.title, "ja"));
+      } else if (state.dramaSort === "year") {
+        list = [...list].sort((a, b) => b.year.localeCompare(a.year, "ja"));
+      }
+      return list;
+    }
+
+    function renderDramasView() {
+      const filtered = getFilteredDramas();
+      return `
+        <div class="controls">
+          <div class="search-sort-row">
+            <input
+              type="search"
+              class="search-input"
+              placeholder="作品名・キャスト・グループ名で検索"
+              value="${state.dramaSearch.replace(/"/g, "&quot;")}"
+              oninput="state.dramaSearch = this.value; render();"
+            />
+            <select class="sort-select" onchange="state.dramaSort = this.value; render();">
+              <option value="popular" ${state.dramaSort === "popular" ? "selected" : ""}>人気順</option>
+              <option value="year" ${state.dramaSort === "year" ? "selected" : ""}>公開・放送年順</option>
+              <option value="title" ${state.dramaSort === "title" ? "selected" : ""}>五十音順</option>
+            </select>
+          </div>
+          <div class="chip-row">
+            ${DRAMA_TAGS.map(tag => `
+              <button class="chip ${state.dramaTag === tag ? "active" : ""}" onclick="state.dramaTag = '${tag}'; render();">${tag}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div class="count-bar">${filtered.length} / ${BL_DRAMAS.length} 作品</div>
+        <div class="grid">
+          ${filtered.map(renderDramaCard).join("")}
+        </div>
+      `;
+    }
+
+    const SUPPORTING_ROLES = [
+      "すべて",
+      "親友枠",
+      "陽キャ・グループ",
+      "同級生・クラスメイト",
+      "先輩・同僚枠",
+      "ライバル・キーパーソン",
+      "兄・家族枠"
+    ];
+
+    function getFilteredSupporting() {
+      const q = state.supSearch.trim().toLowerCase();
+      return SUPPORTING_CAST.filter(p => {
+        const roleOk = state.supRole === "すべて" || p.roleCategory === state.supRole;
+        if (!roleOk) return false;
+        if (!q) return true;
+        const actorStr = formatActor(p.actor).toLowerCase();
+        return (
+          p.name.toLowerCase().includes(q) ||
+          actorStr.includes(q) ||
+          p.dramaTitle.toLowerCase().includes(q) ||
+          p.roleLabel.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderSupportingView() {
+      const filtered = getFilteredSupporting();
+      return `
+        <div class="controls">
+          <div class="search-sort-row">
+            <input
+              type="search"
+              class="search-input"
+              placeholder="脇役名・キャスト・グループ・作品名で検索"
+              value="${state.supSearch.replace(/"/g, "&quot;")}"
+              oninput="state.supSearch = this.value; render();"
+            />
+          </div>
+          <div class="chip-row">
+            ${SUPPORTING_ROLES.map(role => `
+              <button class="chip ${state.supRole === role ? "active" : ""}" onclick="state.supRole = '${role}'; render();">${role}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div class="count-bar">${filtered.length} / ${SUPPORTING_CAST.length} 人</div>
+        <div class="grid">
+          ${filtered.map(renderSupportingCard).join("")}
+        </div>
+      `;
+    }
+
+    function renderFavoritesView() {
+      const favDramas = BL_DRAMAS.filter(d => isFavorite("dramas", d.id));
+      const favSup = SUPPORTING_CAST.filter(p => isFavorite("supporting", p.id));
+      return `
+        <div class="card">
+          <h2 class="quiz-q">★推しリスト</h2>
+          <h3 class="section-title">推し作品（${favDramas.length}件）</h3>
+          ${
+            favDramas.length
+              ? `<div class="grid">${favDramas.map(renderDramaCard).join("")}</div>`
+              : `<p class="desc" style="color:var(--muted);">まだ推し作品が登録されていません。作品カードの★を押して追加できます。</p>`
+          }
+          <h3 class="section-title">推し脇役（${favSup.length}人）</h3>
+          ${
+            favSup.length
+              ? `<div class="grid">${favSup.map(renderSupportingCard).join("")}</div>`
+              : `<p class="desc" style="color:var(--muted);">まだ推し脇役が登録されていません。脇役カードの★を押して追加できます。</p>`
+          }
+        </div>
+      `;
+    }
+
+    function render() {
+      const container = document.getElementById("viewContainer");
+      if (state.tab === "quiz") {
+        container.innerHTML = renderQuizView();
+      } else if (state.tab === "dramas") {
+        container.innerHTML = renderDramasView();
+      } else if (state.tab === "supporting") {
+        container.innerHTML = renderSupportingView();
+      } else if (state.tab === "favorites") {
+        container.innerHTML = renderFavoritesView();
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.tab;
+        updateTabs();
+        render();
+      });
+    });
+
+    document.getElementById("userGroupInput").addEventListener("input", e => {
+      try {
+        localStorage.setItem(GROUP_KEY, e.target.value);
+      } catch (err) {}
+    });
+
+    loadState();
+    updateTabs();
+    render();
+  </script>
+</body>
+</html>
